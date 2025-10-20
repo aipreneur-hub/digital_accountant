@@ -1,0 +1,14 @@
+project_id: reconcile_bank
+description: "Match bank transactions to invoices by reference and amount."
+inputs:
+  - bank_txn
+  - invoice_list
+filters:
+  - policy_filter
+  - risk_filter
+decision_logic:
+  - if: bank_txn.reference in invoice_list and abs(bank_txn.amount - invoice_list[bank_txn.reference].amount) < 1
+    then: reconcile
+  - else: flag_for_review
+roi_metrics:
+  time_saved_per_txn: 0.5

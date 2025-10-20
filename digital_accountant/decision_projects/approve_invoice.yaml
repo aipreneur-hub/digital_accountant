@@ -1,0 +1,19 @@
+project_id: approve_invoice
+description: "Auto-approve invoices under ₺5,000 if trusted and compliant."
+inputs:
+  - vendor
+  - amount
+  - vat
+filters:
+  - policy_filter
+  - bias_filter
+  - risk_filter
+decision_logic:
+  - if: amount < 5000 and vendor.trust_score > 0.8
+    then: approve
+  - else: escalate
+roi_metrics:
+  cost_saved_per_auto_approval: 2.5
+  accuracy_weight: 0.9
+feedback_rules:
+  update_threshold_if_hitl_overrides: 3

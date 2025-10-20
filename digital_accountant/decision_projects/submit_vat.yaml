@@ -1,0 +1,13 @@
+project_id: submit_vat
+description: "Submit VAT return if all invoices reconciled and validated."
+inputs:
+  - vat_summary
+  - invoices
+filters:
+  - policy_filter
+decision_logic:
+  - if: vat_summary.total_due >= 0 and all(invoice.validated for invoice in invoices)
+    then: submit
+  - else: escalate
+roi_metrics:
+  process_efficiency_gain: 3.0
